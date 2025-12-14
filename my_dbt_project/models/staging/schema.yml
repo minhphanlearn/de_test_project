@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: raw_data
+    tables:
+      - name: binance_rates
+        meta:
+          external_location: "'../output/raw_rates/binance_rates.jsonl'"
+
+models:
+  - name: stg_transactions
+    columns:
+      - name: tx_id
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+  
+  - name: stg_users
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_rates
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: open_time_utc
+        tests:
+          - not_null

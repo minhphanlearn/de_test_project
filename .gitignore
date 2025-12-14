@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+
+my_dbt_project/logs/
+my_dbt_project/target/
+my_dbt_project/dbt_packages/
+
+my_dbt_project/my_dbt_project.duckdb
+my_dbt_project/my_dbt_project.duckdb.wal
+
+logs/
+data/
+output/
